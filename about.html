@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About - Sai Fabrication</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f172a;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:25px;
+}
+#loader::after{
+content:"Loading...";
+animation:blink 1s infinite;
+}
+@keyframes blink{
+50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+<div id="loader"></div>
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>Sai Fabrication</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="admin.html">Admin</a></li>
+</ul>
+</div>
+
+<!-- ABOUT INTRO -->
+<div class="section">
+<h1>About Sai Fabrication</h1>
+<p>
+Sai Fabrication is a trusted steel fabrication company based in Pune, Maharashtra.
+We provide high-quality metal and steel fabrication services for residential,
+commercial, and industrial projects.
+</p>
+<br>
+<img src="residential.jpg" width="70%">
+</div>
+
+<!-- COMPANY STORY -->
+<div class="section" style="background:#f1f5f9;">
+<h1>Our Journey</h1>
+<p>
+Established with the vision of delivering strong and durable fabrication work,
+Sai Fabrication has successfully completed more than 500+ projects.
+We focus on quality materials, skilled workmanship, and modern design.
+</p>
+<p>
+Over the years, we have built a strong reputation in Pune by delivering
+projects on time and ensuring customer satisfaction.
+</p>
+</div>
+
+<!-- MISSION & VISION -->
+<div class="section">
+<h1>Our Mission & Vision</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h3>Our Mission</h3>
+<p>
+To provide strong, reliable, and stylish steel fabrication solutions
+at affordable prices while maintaining the highest quality standards.
+</p>
+</div>
+
+<div class="card">
+<h3>Our Vision</h3>
+<p>
+To become one of the leading fabrication service providers in Maharashtra
+by continuously improving quality and customer trust.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- OWNER MESSAGE -->
+<div class="section" style="background:#f1f5f9;">
+<h1>Message From Owner</h1>
+<p>
+"Our goal is to deliver the best fabrication work with honesty,
+quality, and commitment. We treat every project as our own and ensure
+complete customer satisfaction."
+</p>
+<br>
+<h3>- Owner, Sai Fabrication</h3>
+</div>
+
+<!-- WHY TRUST US -->
+<div class="section">
+<h1>Why Trust Sai Fabrication?</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h3>✔ Experienced Team</h3>
+<p>Skilled workers with years of practical experience in fabrication.</p>
+</div>
+
+<div class="card">
+<h3>✔ Quality Assurance</h3>
+<p>We use high-grade steel and advanced tools for strong results.</p>
+</div>
+
+<div class="card">
+<h3>✔ Customer Satisfaction</h3>
+<p>Our priority is to deliver exactly what our customers expect.</p>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>📍 Pune, Maharashtra</p>
+<p>📞 +91 98765 43210</p>
+<p>✉ saifabrication@gmail.com</p>
+<br>
+© 2026 Sai Fabrication | All Rights Reserved
+</div>
+<script>
+window.addEventListener("scroll", function(){
+let sections = document.querySelectorAll(".section");
+
+sections.forEach(sec=>{
+let position = sec.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+sec.style.opacity = 1;
+sec.style.transform = "translateY(0)";
+}
+});
+});
+</script>
+<script>
+window.onload = function(){
+document.getElementById("loader").style.display="none";
+}
+</script>
+</body>
+</html>

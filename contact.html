@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact - Sai Fabrication</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f172a;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:25px;
+}
+#loader::after{
+content:"Loading...";
+animation:blink 1s infinite;
+}
+@keyframes blink{
+50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+    <div id="loader"></div>
+
+<div class="navbar">
+<h2>Sai Fabrication</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="admin.html">Admin</a></li>
+</ul>
+</div>
+
+<div class="section" style="
+background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('contact-bg.jpg') center/cover;
+color:white;">
+<h1>Contact Us</h1>
+<p>Send your inquiry</p>
+</div>
+
+<div class="section">
+
+<form action="contact.php" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+<input type="email" name="email" placeholder="Email Address" required>
+<textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+<button type="submit">Submit Inquiry</button>
+
+</form>
+
+<!-- NEW PAYMENT BUTTON -->
+<div style="text-align:center; margin-top:20px;">
+
+<p>Already confirmed your order?</p>
+
+<a href="payment.html">
+<button style="width:200px; background:#22c55e;">
+Proceed to Payment
+</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="footer">
+<p>📍 Pune, Maharashtra</p>
+<p>📞 +91 98901 02418</p>
+<p>✉ saifabrication@gmail.com</p>
+</div>
+<script>
+window.addEventListener("scroll", function(){
+let sections = document.querySelectorAll(".section");
+
+sections.forEach(sec=>{
+let position = sec.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+sec.style.opacity = 1;
+sec.style.transform = "translateY(0)";
+}
+});
+});
+</script>
+<script>
+window.onload = function(){
+document.getElementById("loader").style.display="none";
+}
+</script>
+</body>
+</html>

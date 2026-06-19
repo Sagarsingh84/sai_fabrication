@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment - Sai Fabrication</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Container */
+.container{
+display:flex;
+width:750px;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* LEFT SIDE */
+.left{
+width:40%;
+background:#0f172a;
+color:white;
+padding:30px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.left h2{
+color:#22c55e;
+}
+
+.left p{
+font-size:14px;
+margin-top:10px;
+color:#cbd5e1;
+}
+
+/* RIGHT SIDE */
+.right{
+width:60%;
+padding:30px;
+}
+
+h1{
+margin-bottom:15px;
+color:#0f172a;
+}
+
+/* Inputs */
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+/* Payment Options */
+.methods{
+display:flex;
+gap:10px;
+margin:10px 0;
+}
+
+.method{
+flex:1;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+text-align:center;
+cursor:pointer;
+font-size:14px;
+transition:0.3s;
+}
+
+.method:hover{
+border-color:#22c55e;
+}
+
+/* Selected */
+.active{
+border:2px solid #22c55e;
+background:#ecfdf5;
+}
+
+/* UPI OPTIONS */
+.upi-options{
+margin-top:10px;
+display:none;
+}
+
+.upi-list{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/* UPI ITEMS WITH IMAGE */
+.upi-item{
+flex:1;
+padding:10px;
+border:1px solid #ccc;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+font-size:13px;
+background:#f8fafc;
+transition:0.3s;
+}
+
+.upi-item img{
+width:40px;
+height:40px;
+object-fit:contain;
+margin-bottom:5px;
+}
+
+.upi-item:hover{
+border-color:#22c55e;
+background:#ecfdf5;
+transform:scale(1.05);
+}
+
+/* QR */
+.qr-box{
+display:none;
+text-align:center;
+margin-top:10px;
+padding:10px;
+border:1px dashed #ccc;
+border-radius:8px;
+}
+
+.qr-box img{
+width:150px;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+</style>
+
+<script>
+
+function selectMethod(method){
+document.getElementById("method").value = method;
+
+// remove active from all
+var methods = document.getElementsByClassName("method");
+for(let i=0;i<methods.length;i++){
+methods[i].classList.remove("active");
+}
+
+// highlight selected
+document.getElementById(method).classList.add("active");
+
+// QR logic
+if(method === "Online"){
+document.getElementById("qr").style.display="block";
+}else{
+document.getElementById("qr").style.display="none";
+}
+
+// UPI logic
+if(method === "UPI"){
+document.getElementById("upiOptions").style.display="block";
+}else{
+document.getElementById("upiOptions").style.display="none";
+}
+
+}
+
+</script>
+<style>
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f172a;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:25px;
+}
+#loader::after{
+content:"Loading...";
+animation:blink 1s infinite;
+}
+@keyframes blink{
+50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+    
+<div id="loader"></div>
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="left">
+<h2>Sai Fabrication</h2>
+<p>Secure Payment Gateway</p>
+<p>✔ Safe & Secure</p>
+<p>✔ Instant Confirmation</p>
+<p>✔ Trusted Service</p>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+
+<h1>Complete Payment</h1>
+
+<form action="payment.php" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<input type="number" name="amount" placeholder="Enter Amount (₹)" required>
+
+<input type="hidden" name="method" id="method">
+
+<!-- PAYMENT METHODS -->
+<div class="methods">
+
+<div class="method" id="UPI" onclick="selectMethod('UPI')">UPI</div>
+
+<div class="method" id="Card" onclick="selectMethod('Card')">Card</div>
+
+<div class="method" id="Cash" onclick="selectMethod('Cash')">Cash</div>
+
+<div class="method" id="Online" onclick="selectMethod('Online')">Scan QR</div>
+
+</div>
+
+<!-- ✅ UPI OPTIONS WITH IMAGES -->
+<div class="upi-options" id="upiOptions">
+
+<p><b>Select UPI App</b></p>
+
+<div class="upi-list">
+
+<div class="upi-item">
+<img src="https://i.pinimg.com/736x/b6/e6/1a/b6e61a9597b648e1eebe3b599030c9e6.jpg">
+<p>PhonePe</p>
+</div>
+
+<div class="upi-item">
+<img src="https://play-lh.googleusercontent.com/HArtbyi53u0jnqhnnxkQnMx9dHOERNcprZyKnInd2nrfM7Wd9ivMNTiz7IJP6-mSpwk">
+<p>Google Pay</p>
+</div>
+
+<div class="upi-item">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUDCgZuCfHDGMANnSMl_5fUNuBVc9qdIjU-A&s">
+<p>Paytm</p>
+</div>
+
+<div class="upi-item">
+<img src="https://play-lh.googleusercontent.com/B5cNBA15IxjCT-8UTXEWgiPcGkJ1C07iHKwm2Hbs8xR3PnJvZ0swTag3abdC_Fj5OfnP">
+<p>BHIM</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- QR SECTION -->
+<div class="qr-box" id="qr">
+
+<p>Scan QR to Pay</p>
+
+<img src="https://www.darkowl.com/wp-content/uploads/2024/07/Screenshot-2024-07-21-at-4.16.28%E2%80%AFPM.png">
+
+</div>
+
+<button type="submit">Pay Now</button>
+
+</form>
+
+</div>
+
+</div>
+<script>
+window.addEventListener("scroll", function(){
+let sections = document.querySelectorAll(".section");
+
+sections.forEach(sec=>{
+let position = sec.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+sec.style.opacity = 1;
+sec.style.transform = "translateY(0)";
+}
+});
+});
+</script>
+<script>
+window.onload = function(){
+document.getElementById("loader").style.display="none";
+}
+</script>
+</body>
+</html>

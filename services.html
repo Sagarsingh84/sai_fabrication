@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services - Sai Fabrication</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f172a;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:25px;
+}
+#loader::after{
+content:"Loading...";
+animation:blink 1s infinite;
+}
+@keyframes blink{
+50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+<div id="loader"></div>
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>Sai Fabrication</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="admin.html">Admin</a></li>
+</ul>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="section" style="
+background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('services-bg.jpg') center/cover;
+color:white;">
+<h1>Our Fabrication Services</h1>
+<p>We provide high-quality steel and metal fabrication solutions.</p>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="section">
+
+<div class="card-container">
+
+<!-- Gate Fabrication -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+<h3>Gate Fabrication</h3>
+<p>
+We design and manufacture residential and industrial gates.
+Modern design, heavy-duty material, and long-lasting finish.
+</p>
+<ul style="text-align:left; padding:0 20px 20px;">
+<li>✔ Sliding Gates</li>
+<li>✔ Main Entrance Gates</li>
+<li>✔ Industrial Gates</li>
+</ul>
+</div>
+
+<!-- Shed Fabrication -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+<h3>Shed Fabrication</h3>
+<p>
+Strong and durable industrial sheds and warehouse structures
+built with quality steel materials.
+</p>
+<ul style="text-align:left; padding:0 20px 20px;">
+<li>✔ Factory Shed</li>
+<li>✔ Parking Shed</li>
+<li>✔ Warehouse Structure</li>
+</ul>
+</div>
+
+<!-- Railing & Grill -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758">
+<h3>Railing & Grill Work</h3>
+<p>
+Stylish balcony grills and staircase railings for safety
+and modern look.
+</p>
+<ul style="text-align:left; padding:0 20px 20px;">
+<li>✔ Balcony Grill</li>
+<li>✔ Staircase Railing</li>
+<li>✔ Window Safety Grill</li>
+</ul>
+</div>
+
+<!-- Welding Work -->
+<div class="card">
+<img src="welding.jpg">
+<h3>Welding Work</h3>
+<p>
+Professional arc and gas welding services for all types
+of metal structures.
+</p>
+<ul style="text-align:left; padding:0 20px 20px;">
+<li>✔ Repair Welding</li>
+<li>✔ Custom Steel Work</li>
+<li>✔ Heavy Fabrication</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<!-- WHY CHOOSE OUR SERVICES -->
+<div class="section" style="background:#f1f5f9;">
+<h1>Why Our Services Stand Out</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h3>High-Quality Materials</h3>
+<p>We use premium-grade steel for durability and strength.</p>
+</div>
+
+<div class="card">
+<h3>Affordable Pricing</h3>
+<p>Best market rates without compromising quality.</p>
+</div>
+
+<div class="card">
+<h3>Timely Delivery</h3>
+<p>Projects completed within committed time.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CALL TO ACTION -->
+<div class="section">
+<h1>Need Fabrication Service?</h1>
+<p>Contact us today for custom fabrication work.</p>
+<br>
+<a href="contact.html">
+<button style="width:220px;">Request a Quote</button>
+</a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>📍 Pune, Maharashtra</p>
+<p>📞 +91 98765 43210</p>
+<p>✉ saifabrication@gmail.com</p>
+<br>
+© 2026 Sai Fabrication | All Rights Reserved
+</div>
+<script>
+window.addEventListener("scroll", function(){
+let sections = document.querySelectorAll(".section");
+
+sections.forEach(sec=>{
+let position = sec.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+sec.style.opacity = 1;
+sec.style.transform = "translateY(0)";
+}
+});
+});
+</script>
+<script>
+window.onload = function(){
+document.getElementById("loader").style.display="none";
+}
+</script>
+</body>
+</html>
